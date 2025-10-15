@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package staff;
+
+service StaffService {
+  rpc CheckAvailability (CheckAvailabilityRequest) returns (CheckAvailabilityResponse);
+}
+
+message CheckAvailabilityRequest {
+  string surgeonId = 1;
+  string startsAt = 2;
+  string endsAt = 3;
+}
+
+message CheckAvailabilityResponse {
+  bool available = 1;
+}

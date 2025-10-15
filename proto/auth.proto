@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+  rpc GetUserById (GetUserByIdRequest) returns (User);
+  rpc GetUserPermissions (GetUserByIdRequest) returns (Permissions);
+}
+
+message GetUserByIdRequest {
+  string id = 1;
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  repeated string roles = 3;
+}
+
+message Permissions {
+  repeated string permissions = 1;
+}
